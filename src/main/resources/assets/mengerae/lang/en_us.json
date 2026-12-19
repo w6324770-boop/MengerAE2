@@ -1,0 +1,13 @@
+{
+  "block.mengerae.menger_port": "ME Menger Port",
+  "tooltip.mengerae.menger_port.1": "Place next to a Menger Sponge and connect to your ME network. Once a fluid accumulates to the threshold (default 12.8 kB) in the network, it is sacrificed to the sponge and becomes infinite (shown as 9.2E) forever.",
+  "tooltip.mengerae.menger_port.2": "Threshold and sacrifice behavior are configurable on the server.",
+  "tooltip.mengerae.menger_port.3": "Warning: do not insert ascended fluids back into the network — amounts overflow and display as negative.",
+  "jade.mengerae.online": "Device online",
+  "jade.mengerae.offline": "Device offline (no network / channel / power)",
+  "jade.mengerae.sponge_yes": "Menger Sponge: adjacent",
+  "jade.mengerae.sponge_no": "Menger Sponge: not adjacent (place next to it)",
+  "jade.mengerae.ascended": "Ascended fluids: %s",
+  "jade.mengerae.threshold": "Ascend threshold: %s mB",
+  "jade.mengerae.progress": "Closest: %s — %s / %s mB"
+}

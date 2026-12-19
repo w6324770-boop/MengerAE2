@@ -1,0 +1,89 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.78'
+}
+
+version = project.mod_version
+group = 'dev.mengerae'
+
+base {
+    archivesName = 'MengerAE2'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+tasks.named('jar', Jar) {
+    manifest {
+        attributes(['Specification-Title': mod_id,
+                    'Specification-Version': mod_version,
+                    'Implementation-Title': 'MengerAE2',
+                    'Implementation-Version': mod_version])
+    }
+}
+
+neoForge {
+    version = project.neo_version
+
+    runs {
+        client {
+            client()
+        }
+        server {
+            server()
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+        }
+    }
+}
+
+repositories {
+    // 直连快的源优先，走 VPN 的 NeoForged 放最后兜底
+    maven {
+        name = 'AliyunPublic'
+        url = uri('https://maven.aliyun.com/repository/public')
+    }
+    mavenCentral()
+    maven {
+        name = 'FabricMC'
+        url = uri('https://maven.fabricmc.net')
+    }
+    maven {
+        name = 'Modrinth'
+        url = uri('https://api.modrinth.com/maven')
+        content { includeGroup 'maven.modrinth' }
+    }
+    maven {
+        name = 'BMCLAPI'
+        url = uri('https://bmclapi2.bangbang93.com/maven')
+        content {
+            includeGroupByRegex 'net\\.neoforged.*'
+            includeGroupByRegex 'net\\.minecraftforge.*'
+            includeGroup 'io.codechicken'
+            includeGroup 'net.md-5'
+        }
+    }
+    maven {
+        name = 'NeoForged'
+        url = uri('https://maven.neoforged.net/releases')
+    }
+}
+
+dependencies {
+    // 编译期依赖（不打进 jar；本地测试时把 AE2 / 铁砧工艺 / AnvilLib 的 jar 放进游戏 mods 目录）
+    // 注意：Modrinth maven 的坐标是项目 slug，AE2 的 slug 是 "ae2"
+    // 铁砧工艺只在运行时需要（方块 id 判断），编译期不引用其任何类，因此没有 compileOnly
+    compileOnly "maven.modrinth:ae2:${ae2_version}"
+    // Jade（玉）：仅编译期依赖，运行时可选（未装 Jade 时其插件类不会被加载）
+    compileOnly "maven.modrinth:jade:${jade_version}"
+
+    // 如果 Modrinth maven 拉不到，改用 CurseMaven（fileId 在 CurseForge 文件页 URL 末尾）：
+    // compileOnly 'curse.maven:applied-energistics-2-223794:<fileId>'
+}

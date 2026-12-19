@@ -1,0 +1,13 @@
+{
+  "block.mengerae.menger_port": "ME 门格接口",
+  "tooltip.mengerae.menger_port.1": "紧邻门格海绵并接入 ME 网络。网络中某种流体累计达到阈值（默认 12.8 kB）后将被献祭给门格海绵，并永久转化为无限（终端显示 9.2E），可凭空提取。",
+  "tooltip.mengerae.menger_port.2": "阈值、是否献祭等参数可在服务端配置文件中调整。",
+  "tooltip.mengerae.menger_port.3": "警告：已飞升的流体不要再存回网络，存量相加会溢出并显示为负数。",
+  "jade.mengerae.online": "设备在线",
+  "jade.mengerae.offline": "设备离线（未接入网络 / 无信道 / 未供电）",
+  "jade.mengerae.sponge_yes": "门格海绵：已贴合",
+  "jade.mengerae.sponge_no": "门格海绵：未贴合（需紧邻海绵）",
+  "jade.mengerae.ascended": "已飞升流体：%s 种",
+  "jade.mengerae.threshold": "飞升阈值：%s mB",
+  "jade.mengerae.progress": "最接近：%s — %s / %s mB"
+}

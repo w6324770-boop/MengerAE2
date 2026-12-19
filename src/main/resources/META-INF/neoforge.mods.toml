@@ -1,0 +1,48 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="mengerae"
+version="${file.jarVersion}"
+displayName="Menger AE2 / 门格 ME"
+authors="you"
+description='''让铁砧工艺的门格海绵接入 ME 网络：网络中累计达到阈值的流体将转为无限（显示 9.22E），可持续凭空提取。
+Let AnvilCraft's Menger Sponge join the ME network: any fluid that accumulates to the threshold becomes infinite (shown as 9.22E).'''
+
+[[dependencies.mengerae]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.0,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.mengerae]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.22)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.mengerae]]
+# 注意：AE2 19.x（1.21.1 NeoForge）的 mod id 是 "ae2"，不是老版本的 "appliedenergistics2"
+modId="ae2"
+type="required"
+versionRange="[19.0.0,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.mengerae]]
+modId="anvilcraft"
+type="required"
+versionRange="[1.6.0,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.mengerae]]
+# Jade（玉）：可选，安装后才显示设备在线状态等 tooltip
+modId="jade"
+type="optional"
+versionRange="[15.0.0,)"
+ordering="AFTER"
+side="BOTH"

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "MSM",
+    "SIS",
+    "MSM"
+  ],
+  "key": {
+    "M": {
+      "items": "anvilcraft:menger_sponge"
+    },
+    "S": {
+      "items": "ae2:storage_bus"
+    },
+    "I": {
+      "items": "ae2:interface"
+    }
+  },
+  "result": {
+    "id": "mengerae:menger_port",
+    "count": 1
+  }
+}
